@@ -18,7 +18,7 @@ test('notification retries a transient failure without credentials and reports r
     calls.push({url,init});return calls.length===1?new Response('',{status:503}):Response.json({status:'received',request_id:id},{status:202});
   },async()=>{});
   assert.equal(result,id);assert.equal(calls.length,2);
-  assert.ok(calls.every(c=>c.url==='https://app.inkspect.si/api/oss-review-requests' && c.init.redirect==='error'));
+  assert.ok(calls.every(c=>c.url==='https://app.inkspect.ai/api/oss-review-requests' && c.init.redirect==='error'));
   assert.doesNotMatch(JSON.stringify(calls),/must-not-be-sent|authorization/i);
   await assert.rejects(sendNotification({},async()=>new Response('',{status:403})),/default branch/);
   await assert.rejects(sendNotification({},async()=>Response.json({status:'completed',request_id:id},{status:202})),/unexpected/);

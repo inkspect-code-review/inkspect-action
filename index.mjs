@@ -28,7 +28,7 @@ export async function sendNotification(body, fetcher = fetch, sleep = ms => new 
   for (let attempt = 0; attempt < 3; attempt++) {
     let response;
     try {
-      response = await fetcher('https://app.inkspect.si/api/oss-review-requests', {
+      response = await fetcher('https://app.inkspect.ai/api/oss-review-requests', {
         method: 'POST', redirect: 'error', signal: AbortSignal.timeout(20_000),
         headers: { 'content-type': 'application/json', 'user-agent': 'Inkspect-Action/1' },
         body: JSON.stringify(body),
@@ -59,7 +59,7 @@ export async function main(env = process.env) {
   if (!body) { console.log('Inkspect: draft PR skipped.'); return; }
   const id = await sendNotification(body);
   if (env.GITHUB_OUTPUT) await appendFile(env.GITHUB_OUTPUT, `request-id=${id}\n`);
-  if (env.GITHUB_STEP_SUMMARY) await appendFile(env.GITHUB_STEP_SUMMARY, `## [Inkspect](https://inkspect.si) · Code review\n\nRequest received. Review starts after repository approval and successful CI. Feedback is posted on the PR by Inkspect.\n\nRequest: \`${id}\`\n\n[Inkspect](https://inkspect.si) · Every line deserves a second look.\n`);
+  if (env.GITHUB_STEP_SUMMARY) await appendFile(env.GITHUB_STEP_SUMMARY, `## [Inkspect](https://inkspect.ai) · Code review\n\nRequest received. Review starts after repository approval and successful CI. Feedback is posted on the PR by Inkspect.\n\nRequest: \`${id}\`\n\n[Inkspect](https://inkspect.ai) · Every line deserves a second look.\n`);
   console.log('Inkspect: request received. Waiting for repository approval and successful CI.');
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -37,7 +37,9 @@ The Inkspect job skips drafts and PRs whose source branch starts with
 
 1. `notification()` reads the GitHub event and builds a payload with the repository,
    PR number, head SHA, workflow run ID, attempt and CI workflow name. Drafts are skipped.
-2. `sendNotification()` posts those identifiers to Inkspect. The action runs without
+2. `sendNotification()` posts those identifiers directly to
+   `https://app.inkspect.ai/api/oss-review-requests`. Older versions pinned to
+   `app.inkspect.si` can still submit requests there. The action runs without
    checkout, API keys or token permissions.
 3. On HTTP 202, `main()` writes the receipt ID to the step output. Inkspect verifies
    the PR and workflow against GitHub before reviewing the code.
